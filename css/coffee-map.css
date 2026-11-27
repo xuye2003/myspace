@@ -1,0 +1,211 @@
+#coffee {
+    --coffee-ink: #483227;
+    --coffee-muted: #6f574a;
+    --coffee-accent: #935038;
+    --coffee-line: #eadcd0;
+}
+
+.coffee-panel {
+    padding: clamp(14px, 3vw, 30px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 26px;
+    background: rgba(255, 251, 245, 0.84);
+    color: var(--coffee-ink);
+}
+
+.coffee-panel-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 16px;
+}
+
+.coffee-panel-heading h3 {
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+}
+
+.coffee-panel-heading p,
+.coffee-empty {
+    color: var(--coffee-muted);
+    font-size: 0.9rem;
+}
+
+.coffee-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(230px, 1fr);
+    align-items: start;
+    gap: clamp(12px, 2.4vw, 24px);
+}
+
+.coffee-map-frame {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid #c9dad7;
+    border-radius: 18px;
+    background: #e1eeeb;
+}
+
+.coffee-map {
+    height: 430px;
+    background: #d7e9e8;
+    font: inherit;
+}
+
+.coffee-map-unavailable {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    color: var(--coffee-muted);
+    text-align: center;
+}
+
+.coffee-map-reset {
+    position: absolute;
+    z-index: 1001;
+    top: 10px;
+    right: 10px;
+    padding: 8px 12px;
+    border: 1px solid #e1d4c8;
+    border-radius: 9px;
+    background: #fffaf3;
+    color: var(--coffee-ink);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.coffee-list {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+}
+
+.coffee-list[hidden] {
+    display: none;
+}
+
+.coffee-shop {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 12px;
+    border: 1px solid var(--coffee-line);
+    border-radius: 13px;
+    background: #fffdfa;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+}
+
+button.coffee-shop {
+    cursor: pointer;
+}
+
+button.coffee-shop:hover,
+button.coffee-shop[aria-pressed="true"] {
+    border-color: #bf8d74;
+    background: #f9eee4;
+}
+
+.coffee-shop-index,
+.coffee-map .coffee-pin {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ead9cb;
+    color: #654334;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.coffee-map .coffee-pin {
+    border: 2px solid #fffaf4;
+    background: var(--coffee-accent);
+    color: white;
+    box-shadow: 0 2px 5px rgba(59, 41, 32, 0.28);
+}
+
+.coffee-map .coffee-pin.is-active {
+    background: #633425;
+    box-shadow: 0 0 0 3px rgba(147, 80, 56, 0.28);
+}
+
+.coffee-map .coffee-place {
+    border: 0;
+    background: transparent;
+    color: #415f60;
+    box-shadow: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-shadow: 0 1px 1px #fffdfa, 1px 0 1px #fffdfa, -1px 0 1px #fffdfa;
+}
+
+.coffee-map .coffee-place::before {
+    display: none;
+}
+
+.coffee-map .leaflet-control-attribution {
+    font-size: 11px;
+}
+
+.coffee-shop-name,
+.coffee-shop-address {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.coffee-shop-name {
+    margin-bottom: 3px;
+    font-size: 0.96rem;
+}
+
+.coffee-shop-address,
+.coffee-popup small {
+    color: var(--coffee-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.coffee-popup {
+    display: grid;
+    gap: 4px;
+    color: var(--coffee-ink);
+    font-size: 0.88rem;
+}
+
+.coffee-popup a {
+    color: #7c462f;
+}
+
+.coffee-other {
+    margin-top: 16px;
+}
+
+.coffee-other .coffee-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+}
+
+#coffee button:focus-visible,
+.coffee-map:focus-visible,
+.coffee-map .coffee-pin:focus-visible {
+    outline: 3px solid #315678;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .coffee-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .coffee-map {
+        height: clamp(280px, 65vw, 360px);
+    }
+}

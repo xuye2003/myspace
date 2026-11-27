@@ -113,7 +113,7 @@
             gap: 40px; 
         }
 
-        /* --- 2. 3D 玻璃拟态卡片 (整合对齐逻辑) --- */
+        /* --- 2. 玻璃拟态卡片 --- */
         .glass-card {
             background: rgba(255, 255, 255, 0.4); 
             backdrop-filter: blur(15px);
@@ -121,10 +121,7 @@
             border-radius: 30px; 
             padding: 40px; 
             border: 1px solid var(--glass-border);
-            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1); 
             position: relative;
-            cursor: pointer; 
-            transform-style: preserve-3d;
 
             /* 新增：让卡片内部变为垂直盒子，强制撑开空间 */
             display: flex;
@@ -133,10 +130,14 @@
         }
 
         /* --- 3. 悬停效果 --- */
-        .glass-card:hover {
-            transform: translateY(-20px) rotateX(10deg) rotateY(10deg);
-            background: rgba(255, 255, 255, 0.6); 
-            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+            .glass-card {
+                transition: transform 220ms ease;
+            }
+
+            .glass-card:hover {
+                transform: scale(1.025);
+            }
         }
 
         /* --- 4. 关键：确保内容区撑满剩余高度 --- */
@@ -150,14 +151,14 @@
             padding-bottom: 50px; /* 为左下角的标签预留固定高度 */
         }
 
-        /* 荧光描边脉冲 */
+        /* 渐变描边 */
         .neon-border::after {
             content: ''; position: absolute; inset: 0; border-radius: 30px; padding: 2px;
             background: linear-gradient(45deg, var(--sky-blue), var(--pale-pink), var(--sky-blue));
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask-composite: exclude; animation: border-glow 4s infinite linear;
+            mask-composite: exclude;
+            pointer-events: none;
         }
-        @keyframes border-glow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
 
         .card-icon { font-size: 3rem; margin-bottom: 25px; display: block; }
         .glass-card h3 { font-size: 1.6rem; margin-bottom: 15px; color: #333; }
@@ -180,15 +181,9 @@
                 width: 90%;
             }
 
-            /* 3. 核心修复：取消手机端的 3D 旋转效果，防止卡片飞出 */
-            .glass-card, .flip-card-inner {
+            .flip-card-inner {
                 transform: none !important;
                 transition: none !important;
-            }
-    
-            .glass-card:hover {
-                transform: translateY(-5px) !important; /* 手机端只做微小的上移 */
-                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
             }
 
             /* 核心修复：首页背景图在手机端显示 */
@@ -313,15 +308,6 @@
             z-index: 10;
             pointer-events: none;
             text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-
-            /* --- 引入更平滑的漂浮动画 --- */
-            animation: tag-float 3s infinite ease-in-out;
-        }
-
-        /* 对应的平滑漂浮动画，比单纯的脉冲更高级 */
-        @keyframes tag-float {
-            0%, 100% { transform: translateX(0); }
-            50% { transform: translateX(5px); } /* 轻轻向右探出，增加灵动感 */
         }
 
         /* 针对不同类别的分类颜色（可选，建议保持鲜艳） */

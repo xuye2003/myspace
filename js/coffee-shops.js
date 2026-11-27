@@ -1,0 +1,93 @@
+// 厦门图钉使用 WGS84 坐标，顺序为 [纬度, 经度]。
+window.coffeeShops = [
+    {
+        name: '浆果方程',
+        city: '厦门',
+        address: '思明区湖滨北路199-109号',
+        // 海西晨报核对门牌，百度地图门店位置换算为 WGS84。
+        coordinates: [24.491733, 118.12032],
+        approximate: true
+    },
+    {
+        name: '豆子世界',
+        city: '厦门',
+        address: '思明区湖滨北路193-104号',
+        // 城市吧湖滨北路店地址及地图位置。
+        coordinates: [24.492335, 118.120013],
+        approximate: true
+    },
+    {
+        name: 'Blues Cafe',
+        city: '厦门',
+        address: '思明区汇文路58-102号',
+        // Trip.com 门店地址及地图位置。
+        coordinates: [24.469758, 118.101318],
+        approximate: true
+    },
+    {
+        name: '馥郁逢春',
+        city: '厦门',
+        address: '思明区嘉禾路335-103号',
+        coordinates: [24.498009, 118.121527],
+        approximate: true
+    },
+    {
+        name: 'January 17',
+        city: '厦门',
+        address: '思明区幸福路88号101室',
+        // Trip.com 门店地址及地图位置。
+        coordinates: [24.463004, 118.08045],
+        approximate: true
+    },
+    {
+        name: '黑蚁咖啡',
+        city: '厦门',
+        address: '思明区幸福路9-105号'
+    },
+    {
+        name: 'Ladder Coffee',
+        city: '厦门',
+        address: '思明区前埔一带（门牌待核对）',
+        coordinates: [24.477077, 118.156631],
+        approximate: true
+    },
+    {
+        name: '啃豆咖啡',
+        city: '厦门'
+    },
+    {
+        name: 'Root Coffee',
+        city: '厦门',
+        address: '思明区禾祥东路12-37-1号'
+    },
+    {
+        name: "How's Coffee",
+        city: '厦门',
+        address: '思明区屿后南里170号103室',
+        coordinates: [24.495177, 118.114992],
+        approximate: true
+    },
+    {
+        name: 'Yukuri Coffee',
+        city: '厦门',
+        address: '思明区文园巷13号105室',
+        coordinates: [24.467153, 118.099385],
+        approximate: true
+    },
+    {
+        name: 'LA Coffee',
+        city: '厦门'
+    },
+    {
+        name: '野物咖啡',
+        city: '厦门',
+        address: '思明区溪岸路花鸟市场附近（门牌待核对）'
+    },
+    {
+        name: '日晷咖啡',
+        city: '厦门',
+        address: '思明区故宫路34-101号',
+        coordinates: [24.461221, 118.079679],
+        approximate: true
+    }
+];

@@ -6,6 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xuye's Digital Garden</title>
     <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="./css/coffee-map.css">
+    <script defer src="./vendor/leaflet/leaflet.js"></script>
+    <script defer src="./js/xiamen-geography.js"></script>
+    <script defer src="./js/coffee-shops.js"></script>
+    <script defer src="./js/coffee-map.js"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Noto+Sans+SC:wght@300;500;700&family=Montserrat:wght@400;600&display=swap"
         rel="stylesheet">
@@ -17,6 +23,7 @@
             --glass-border: rgba(255, 255, 255, 0.5);
             --neon-blue: #00d2ff;
             --neon-pink: #ff9a9e;
+            --nav-height: 85px;
             --nav-en: #ccf3ff;
             /* 加深后的导航英文颜色 */
         }
@@ -33,6 +40,15 @@
             background: #f0f4f8;
             overflow-x: hidden;
             color: #333;
+        }
+
+        section[id] {
+            scroll-margin-top: var(--nav-height);
+        }
+
+        a:focus-visible {
+            outline: 3px solid #315678;
+            outline-offset: 4px;
         }
 
         /* --- 背景粒子与视差层 --- */
@@ -82,7 +98,7 @@
             position: fixed;
             top: 0;
             width: 100%;
-            height: 85px;
+            height: var(--nav-height);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -108,6 +124,7 @@
         }
 
         .nav-links a {
+            display: block;
             text-decoration: none;
             color: #444;
             font-size: 0.95rem;
@@ -218,50 +235,24 @@
 
         .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
             gap: 40px;
         }
 
-        /* 3D 玻璃拟态卡片 */
+        /* 玻璃拟态卡片 */
         .glass-card {
             background: rgba(255, 255, 255, 0.4);
             backdrop-filter: blur(15px);
             border-radius: 30px;
             padding: 40px;
             border: 1px solid var(--glass-border);
-            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
             position: relative;
+        }
+
+        a.glass-card {
+            color: inherit;
             cursor: pointer;
-            transform-style: preserve-3d;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-20px) rotateX(10deg) rotateY(10deg);
-            background: rgba(255, 255, 255, 0.6);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
-        }
-
-        /* 荧光描边脉冲 */
-        .neon-border::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 30px;
-            padding: 2px;
-            background: linear-gradient(45deg, var(--sky-blue), var(--pale-pink), var(--sky-blue));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask-composite: exclude;
-            animation: border-glow 4s infinite linear;
-        }
-
-        @keyframes border-glow {
-            0% {
-                filter: hue-rotate(0deg);
-            }
-
-            100% {
-                filter: hue-rotate(360deg);
-            }
+            text-decoration: none;
         }
 
         .card-icon {
@@ -282,13 +273,110 @@
             color: #666;
         }
 
+        .lifestyle-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            list-style: none;
+        }
+
+        .lifestyle-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px clamp(8px, 2vw, 14px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.55);
+            color: #374b63;
+            font-weight: 600;
+        }
+
+        .lifestyle-list span {
+            display: grid;
+            flex: 0 0 32px;
+            height: 32px;
+            place-items: center;
+            border-radius: 9px;
+            background: #e7effd;
+        }
+
+        .lifestyle-list li:nth-child(even) span {
+            background: #fae8ee;
+        }
+
+        .travel-card {
+            --card-inline-padding: 40px;
+            --card-block-padding: 40px;
+        }
+
+        .travel-card .card-image-wrapper {
+            flex-shrink: 0;
+            width: auto;
+            height: clamp(170px, 27vw, 250px);
+            margin: calc(-1 * var(--card-block-padding)) calc(-1 * var(--card-inline-padding)) 20px;
+            border-radius: 29px 29px 0 0;
+        }
+
+        .travel-card h3 > span {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .travel-card .travel-date-range {
+            font-size: 0.86em;
+        }
+
+        .travel-link {
+            align-self: flex-start;
+            margin-top: 12px;
+            color: #315678;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .travel-card:hover .travel-link,
+        .travel-card:focus-visible .travel-link {
+            text-decoration: underline;
+        }
+
         /* 针对手机端的深度优化 */
         @media (max-width: 768px) {
+            :root {
+                --nav-height: 86px;
+            }
 
-            /* 1. 导航栏优化：减小高度，防止遮挡内容 */
             nav {
-                height: 70px;
-                padding: 0 15px;
+                flex-direction: column;
+                justify-content: center;
+                gap: 4px;
+                padding: 4px 8px;
+                background: rgba(245, 249, 255, 0.94);
+            }
+
+            .logo {
+                font-size: 1.6rem;
+                line-height: 1.1;
+            }
+
+            .nav-links {
+                display: grid;
+                width: 100%;
+                max-width: 480px;
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 2px;
+            }
+
+            .nav-links a {
+                display: grid;
+                min-height: 44px;
+                place-items: center;
+                font-size: clamp(0.625rem, 3.5vw, 0.875rem);
+                white-space: nowrap;
+            }
+
+            .nav-links a span {
+                display: none;
             }
 
             /* 2. 首页文字大小调整，防止溢出屏幕 */
@@ -299,19 +387,6 @@
             .hero-glass {
                 padding: 40px 20px;
                 width: 90%;
-            }
-
-            /* 3. 核心修复：取消手机端的 3D 旋转效果，防止卡片飞出 */
-            .glass-card,
-            .flip-card-inner {
-                transform: none !important;
-                transition: none !important;
-            }
-
-            .glass-card:hover {
-                transform: translateY(-5px) !important;
-                /* 手机端只做微小的上移 */
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
             }
 
             /* 核心修复：首页背景图在手机端显示 */
@@ -341,8 +416,45 @@
             /* 5. 网格调整：确保手机上一行只有一个卡片 */
             .card-grid,
             .about-grid {
-                grid-template-columns: 1fr !important;
+                grid-template-columns: minmax(0, 1fr) !important;
                 gap: 20px;
+            }
+
+            .container {
+                padding: 48px 6% 32px;
+            }
+
+            .section-title {
+                margin-bottom: 32px;
+            }
+
+            .section-title h2 {
+                font-size: clamp(2.5rem, 10vw, 3.5rem);
+            }
+
+            .travel-card {
+                --card-inline-padding: 20px;
+                --card-block-padding: 30px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                scroll-behavior: auto;
+            }
+
+            .bubble {
+                animation: none;
+            }
+
+            .nav-links a:hover,
+            .btn-fancy:hover {
+                transform: none !important;
+            }
+
+            .nav-links a,
+            .btn-fancy {
+                transition: none;
             }
         }
     </style>
@@ -353,13 +465,13 @@
     <div class="background-container"></div>
     <div class="bubbles" id="bubble-container"></div>
 
-    <nav>
+    <nav aria-label="主导航">
         <div class="logo">Xuye</div>
         <ul class="nav-links">
             <li><a href="#home">首页<span>Home</span></a></li>
             <li><a href="#about">关于我<span>About</span></a></li>
-            <li><a href="#grad">读研心得<span>Research</span></a></li>
             <li><a href="#travel">旅游<span>Travel</span></a></li>
+            <li><a href="#coffee">咖啡地图<span>Coffee Map</span></a></li>
             <li><a href="#hobbies">兴趣<span>Hobbies</span></a></li>
             <li><a href="#essays">随笔<span>Essays</span></a></li>
         </ul>
@@ -376,50 +488,27 @@
     <section id="about" class="container">
         <div class="section-title">
             <h2>About Me</h2>
-            <p>工科思维与感性生活的结合体</p>
         </div>
 
         <div class="card-grid">
             <div class="glass-card neon-border">
                 <span class="card-icon">👨‍🔬</span>
                 <h3>Scientific Research</h3>
-                <p>专注于 AI 与计算电化学的交叉领域，在复杂的模拟数据中寻找物质的规律。</p>
-
-                <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.3);">
-                    <p style="font-size: 0.9rem; line-height: 1.8;">
-                        <strong>2021 - 2025</strong> | CSU Applied Chemistry (B.S.)<br>
-                        <strong>2025 - Present</strong> | XMU Material Engineering (M.S.)
-                    </p>
-                </div>
+                <p>
+                    <strong>2021 - 2025</strong> | CSU Applied Chemistry (B.S.)<br>
+                    <strong>2025 - Present</strong> | XMU Material Engineering (M.S.)
+                </p>
             </div>
 
             <div class="glass-card">
                 <span class="card-icon">✨</span>
                 <h3>Lifestyle</h3>
-                <p><strong>🎧音乐：</strong>情绪的调色盘，陪我度过每一个忙碌的深夜。<br>
-                    <strong>☕咖啡：</strong>热衷于探索不同豆子的风味，寻找那一刻的灵感觉醒。<br>
-                    <strong>📚阅读：</strong>跨越时空，与伟大的思想进行对话。<br>
-                    <strong>✈️旅游：</strong>收集不同城市日落的余晖，重新认识这个世界。
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section id="grad" class="container">
-        <div class="section-title">
-            <h2>Research Life</h2>
-            <p>在实验室的日常中挖掘灵感</p>
-        </div>
-        <div class="card-grid">
-            <div class="glass-card">
-                <span class="card-icon">🧪</span>
-                <h3>实验室日常</h3>
-                <p>记录那些与电解质、分子动力学以及 Bug 缠斗的漫长午后。</p>
-            </div>
-            <div class="glass-card neon-border">
-                <span class="card-icon">📝</span>
-                <h3>研路漫漫</h3>
-                <p>分享如何保持高效、如何面对失败，以及那些在深夜里闪烁的学术灵感。</p>
+                <ul class="lifestyle-list" role="list">
+                    <li><span aria-hidden="true">🎧</span>音乐</li>
+                    <li><span aria-hidden="true">☕</span>咖啡</li>
+                    <li><span aria-hidden="true">📚</span>阅读</li>
+                    <li><span aria-hidden="true">✈️</span>旅游</li>
+                </ul>
             </div>
         </div>
     </section>
@@ -431,107 +520,251 @@
         </div>
         <div class="card-grid">
 
-            <a href="pages/lijiang/lijiang.html" class="glass-card neon-border"
-                style="text-decoration: none; display: block; color: inherit;">
-                <div id="lijiang" class="card-image-wrapper">
-                    <img src="pages/lijiang/lijiang-5.jpg">
-                </div>
-                <div class="card-content" style="position: relative; padding-bottom: 50px;">
-                    <h3>📸2025.6.11 丽江</h3>
-                    <p>在纳西古镇的时光，是一首慢节奏的诗</p>
-                    <span class="category-tag">毕业旅行</span>
-                </div>
-            </a>
-
-            <a href="pages/xianggelila/xianggelila.html" class="glass-card neon-border"
-                style="text-decoration: none; display: block; color: inherit;">
-                <div id="xianggelila" class="card-image-wrapper">
-                    <img src="pages/xianggelila/cover.jpg">
-                </div>
-                <div class="card-content" style="position: relative; padding-bottom: 50px;">
-                    <h3>📸2025.6.13 香格里拉</h3>
-                    <p>“你是心中的日月，落在这里”</p>
-                    <span class="category-tag">毕业旅行</span>
-                </div>
-            </a>
-
-            <a href="pages/dali/dali.html" class="glass-card neon-border"
-                style="text-decoration: none; display: block; color: inherit;">
-                <div id="dali" class="card-image-wrapper" style="position: relative; padding-bottom: 50px;">
-                    <img src="pages/dali/cover.jpg">
+            <article class="glass-card travel-card neon-border">
+                <div class="card-image-wrapper">
+                    <img src="pages/hongkong/cover.jpg" alt="香港室内扶梯上的旅行留影" loading="lazy" decoding="async"
+                        style="object-position: 50% 56%;">
                 </div>
                 <div class="card-content">
-                    <h3>📸2025.6.14 大理</h3>
+                    <h3><span><span aria-hidden="true">📸</span><time datetime="2026-10-29">2026.10.29</time></span> <span>香港</span></h3>
+                    <p>季候风吹来十年前的思绪</p>
+                    <span class="category-tag">老友见面</span>
+                </div>
+            </article>
+
+            <article class="glass-card travel-card neon-border">
+                <div class="card-image-wrapper">
+                    <img src="pages/guangzhou-2026/cover.jpg" alt="粉色花丛中的广州出差合影" loading="lazy" decoding="async"
+                        style="object-position: 50% 64%;">
+                </div>
+                <div class="card-content">
+                    <h3><span class="travel-date-range"><span aria-hidden="true">📸</span><time datetime="2026-10-28">2026.10.28</time>–<time datetime="2026-11-02">11.02</time></span> <span>广州</span></h3>
+                    <p>好耐冇見🩵</p>
+                    <span class="category-tag">出差</span>
+                </div>
+            </article>
+
+            <article class="glass-card travel-card neon-border">
+                <div class="card-image-wrapper">
+                    <img src="pages/macau/cover.jpg" alt="从高处望见澳门大三巴和城市街景" loading="lazy" decoding="async"
+                        style="object-position: 50% 56%;">
+                </div>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span><time datetime="2026-07-20">2026.7.20</time></span> <span>澳门</span></h3>
+                    <p>老屋和水岸</p>
+                    <span class="category-tag">家庭出游</span>
+                </div>
+            </article>
+
+            <article class="glass-card travel-card neon-border">
+                <div class="card-image-wrapper">
+                    <img src="pages/xijiang/cover.jpg" alt="西江千户苗寨窗边的留影和山间木屋" loading="lazy" decoding="async"
+                        style="object-position: 50% 38%;">
+                </div>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span><time datetime="2026-07-18">2026.7.18</time></span> <span>西江千户苗寨</span></h3>
+                    <p>黔东南的雨夜和稠青</p>
+                    <span class="category-tag">家庭出游</span>
+                </div>
+            </article>
+
+            <article class="glass-card travel-card neon-border">
+                <div class="card-image-wrapper">
+                    <img src="pages/huangguoshu/cover.jpg" alt="蓝天下的黄果树瀑布与水雾" loading="lazy" decoding="async"
+                        style="object-position: 50% 54%;">
+                </div>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span><time datetime="2026-07-16">2026.7.16</time></span> <span>安顺黄果树瀑布</span></h3>
+                    <p>山山为川，落水为瀑</p>
+                    <span class="category-tag">家庭出游</span>
+                </div>
+            </article>
+
+            <article class="glass-card travel-card neon-border">
+                <div class="card-image-wrapper">
+                    <img src="pages/guiyang/cover.jpg" alt="贵阳夜市的红色招牌和旅行留影" loading="lazy" decoding="async"
+                        style="object-position: 50% 100%;">
+                </div>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span><time datetime="2026-07-15">2026.7.15</time></span> <span>贵阳</span></h3>
+                    <p>洋芋国的夏夜</p>
+                    <span class="category-tag">家庭出游</span>
+                </div>
+            </article>
+
+            <article class="glass-card travel-card neon-border">
+                <div class="card-image-wrapper">
+                    <img src="pages/shanghai/cover.jpg" alt="上海街角的红砖建筑" loading="lazy" decoding="async"
+                        style="object-position: 50% 46%;">
+                </div>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span><time datetime="2026-06-12">2026.6.12</time></span> <span>上海</span></h3>
+                    <p>一个人的放空之旅</p>
+                    <span class="category-tag">solotrip</span>
+                </div>
+            </article>
+
+            <article class="glass-card travel-card neon-border">
+                <div class="card-image-wrapper">
+                    <img src="pages/singapore/cover.jpg" alt="新加坡港口的晚霞和栏杆上的字样" loading="lazy" decoding="async"
+                        style="object-position: 50% 72%;">
+                </div>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span><time datetime="2026-04-17">2026.4.17</time></span> <span>新加坡</span></h3>
+                    <p>lose yourself to find yourself</p>
+                    <span class="category-tag">出国游</span>
+                </div>
+            </article>
+
+            <a href="pages/dali/dali.html" class="glass-card travel-card neon-border">
+                <div id="dali" class="card-image-wrapper">
+                    <img src="pages/dali/cover.jpg" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span>2025.6.14</span> <span>大理</span></h3>
                     <p>云歇在苍山，风睡在洱海</p>
+                    <span class="travel-link">阅读游记 <span aria-hidden="true">→</span></span>
                     <span class="category-tag">毕业旅行</span>
                 </div>
             </a>
 
-            <a href="pages/luoyang/luoyang.html" class="glass-card neon-border"
-                style="text-decoration: none; display: block; color: inherit;">
-                <div id="luoyang" class="card-image-wrapper">
-                    <img src="pages/luoyang/cover.jpg">
+            <a href="pages/xianggelila/xianggelila.html" class="glass-card travel-card neon-border">
+                <div id="xianggelila" class="card-image-wrapper">
+                    <img src="pages/xianggelila/cover.jpg" alt="" loading="lazy" decoding="async">
                 </div>
-                <div class="card-content" style="position: relative; padding-bottom: 50px;">
-                    <h3>📸2024.8.9 洛阳</h3>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span>2025.6.13</span> <span>香格里拉</span></h3>
+                    <p>“你是心中的日月，落在这里”</p>
+                    <span class="travel-link">阅读游记 <span aria-hidden="true">→</span></span>
+                    <span class="category-tag">毕业旅行</span>
+                </div>
+            </a>
+
+            <a href="pages/lijiang/lijiang.html" class="glass-card travel-card neon-border">
+                <div id="lijiang" class="card-image-wrapper">
+                    <img src="pages/lijiang/lijiang-5.jpg" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span>2025.6.11</span> <span>丽江</span></h3>
+                    <p>在纳西古镇的时光，是一首慢节奏的诗</p>
+                    <span class="travel-link">阅读游记 <span aria-hidden="true">→</span></span>
+                    <span class="category-tag">毕业旅行</span>
+                </div>
+            </a>
+
+            <article class="glass-card travel-card neon-border">
+                <div class="card-image-wrapper">
+                    <img src="pages/liuyang/cover.jpg" alt="浏阳夜空里的彩色烟花" loading="lazy" decoding="async"
+                        style="object-position: 50% 70%;">
+                </div>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span><time datetime="2025-03-01">2025.3.1</time></span> <span>浏阳</span></h3>
+                </div>
+            </article>
+
+            <article class="glass-card travel-card neon-border">
+                <div id="luoyang" class="card-image-wrapper">
+                    <img src="pages/luoyang/cover.jpg" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span>2024.8.9</span> <span>洛阳</span></h3>
                     <p>“花开时节动京城”</p>
                     <span class="category-tag">solotrip</span>
                 </div>
-            </a>
+            </article>
 
-            <a href="pages/zhengzhou/zhengzhou.html" class="glass-card neon-border"
-                style="text-decoration: none; display: block; color: inherit;">
+            <a href="pages/zhengzhou/zhengzhou.html" class="glass-card travel-card neon-border">
                 <div id="zhengzhou" class="card-image-wrapper">
-                    <img src="pages/zhengzhou/cover.jpg">
+                    <img src="pages/zhengzhou/cover.jpg" alt="" loading="lazy" decoding="async">
                 </div>
-                <div class="card-content" style="position: relative; padding-bottom: 50px;">
-                    <h3>2024.7.11-8.8 郑州</h3>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span>2024.7.11-8.8</span> <span>郑州</span></h3>
                     <p>短暂地迁徙到北方</p>
+                    <span class="travel-link">阅读游记 <span aria-hidden="true">→</span></span>
                     <span class="category-tag">实习</span>
                 </div>
             </a>
 
-            <a href="pages/jingdezhen/jingdezhen.html" class="glass-card neon-border"
-                style="text-decoration: none; display: block; color: inherit;">
+            <article class="glass-card travel-card neon-border">
                 <div id="jingdezhen" class="card-image-wrapper">
-                    <img src="pages/jingdezhen/cover.jpg">
+                    <img src="pages/jingdezhen/cover.jpg" alt="" loading="lazy" decoding="async">
                 </div>
-                <div class="card-content" style="position: relative; padding-bottom: 50px;">
-                    <h3>2024.4.4 景德镇</h3>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span>2024.4.4</span> <span>景德镇</span></h3>
                     <p>踏遍古窑寻旧梦，一片冰心在玉壶</p>
                     <span class="category-tag">周边游</span>
                 </div>
-            </a>
+            </article>
 
-            <a href="pages/wuhan/wuhan.html" class="glass-card neon-border"
-                style="text-decoration: none; display: block; color: inherit;">
+            <article class="glass-card travel-card neon-border">
                 <div id="wuhan" class="card-image-wrapper">
-                    <img src="pages/wuhan/cover.jpg">
+                    <img src="pages/wuhan/cover.jpg" alt="" loading="lazy" decoding="async">
                 </div>
-                <div class="card-content" style="position: relative; padding-bottom: 50px;">
-                    <h3>2024.3.2 武汉</h3>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span>2024.3.2</span> <span>武汉</span></h3>
                     <p>梦幻而盛大的soulpower2</p>
                     <span class="category-tag">演唱会</span>
                 </div>
-            </a>
+            </article>
 
-            <a href="pages/guangzhou/guangzhou.html" class="glass-card neon-border"
-                style="text-decoration: none; display: block; color: inherit;">
+            <article class="glass-card travel-card neon-border">
                 <div id="guangzhou" class="card-image-wrapper">
-                    <img src="pages/guangzhou/cover.jpg">
+                    <img src="pages/guangzhou/cover.jpg" alt="" loading="lazy" decoding="async">
                 </div>
-                <div class="card-content" style="position: relative; padding-bottom: 50px;">
-                    <h3>2024.2.21 广州</h3>
-                    <p>在骑楼的光影里，撞见广州的慢与热</p>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span>2024.2.21</span> <span>广州</span></h3>
+                    <p>踏遍古窑寻旧梦，一片冰心在玉壶</p>
                     <span class="category-tag">周边游</span>
                 </div>
-            </a>
+            </article>
+
+            <article class="glass-card travel-card neon-border">
+                <div class="card-image-wrapper">
+                    <img src="pages/tianjin/cover.jpg" alt="天津夜色中的桥和岸边留影" loading="lazy" decoding="async"
+                        style="object-position: 50% 43%;">
+                </div>
+                <div class="card-content">
+                    <h3><span><span aria-hidden="true">📸</span><time datetime="2023-11-22">2023.11.22</time></span> <span>天津</span></h3>
+                    <p>海河旁的桥灯和夜色</p>
+                    <span class="category-tag">周边游</span>
+                </div>
+            </article>
 
             <div class="glass-card">
                 <span class="card-icon">🛤️</span>
                 <h3>在路上</h3>
                 <p>享受未知的旅程，身体和灵魂总有一个要在出发的路上。</p>
             </div>
+        </div>
+    </section>
+
+    <section id="coffee" class="container" aria-labelledby="coffee-title">
+        <div class="section-title">
+            <h2 id="coffee-title">Coffee Map</h2>
+            <p>咖啡探店</p>
+        </div>
+
+        <div class="coffee-panel">
+            <div class="coffee-panel-heading">
+                <h3 id="coffee-xiamen-title">厦门</h3>
+                <p id="coffee-xiamen-count"></p>
+            </div>
+            <div class="coffee-layout">
+                <div class="coffee-map-frame">
+                    <div id="xiamen-coffee-map" class="coffee-map" role="region" aria-label="厦门咖啡地图"></div>
+                    <button id="coffee-map-reset" class="coffee-map-reset" type="button" hidden>回到全览</button>
+                </div>
+                <ul id="coffee-xiamen-list" class="coffee-list" role="list" aria-labelledby="coffee-xiamen-title"></ul>
+            </div>
+            <noscript><p class="coffee-empty">启用 JavaScript 后可查看地图和探店清单。</p></noscript>
+        </div>
+
+        <div class="coffee-panel coffee-other">
+            <div class="coffee-panel-heading">
+                <h3 id="coffee-other-title">其他城市</h3>
+            </div>
+            <p id="coffee-other-empty" class="coffee-empty">还没有收录其他城市的探店记录。</p>
+            <ul id="coffee-other-list" class="coffee-list" role="list" aria-labelledby="coffee-other-title" hidden></ul>
         </div>
     </section>
 
@@ -569,32 +802,23 @@
     </section>
 
     <script>
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
         // 粒子背景逻辑
         const container = document.getElementById('bubble-container');
-        for (let i = 0; i < 25; i++) {
-            const bubble = document.createElement('div');
-            bubble.className = 'bubble';
-            const size = Math.random() * 50 + 20 + 'px';
-            bubble.style.width = size; bubble.style.height = size;
-            bubble.style.left = Math.random() * 100 + 'vw';
-            bubble.style.animationDuration = Math.random() * 8 + 10 + 's';
-            bubble.style.animationDelay = Math.random() * 5 + 's';
-            container.appendChild(bubble);
+        if (!reducedMotion.matches) {
+            for (let i = 0; i < 25; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 50 + 20 + 'px';
+                bubble.style.width = size;
+                bubble.style.height = size;
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDuration = Math.random() * 8 + 10 + 's';
+                bubble.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(bubble);
+            }
         }
-
-        // 3D 倾斜动效逻辑
-        document.querySelectorAll('.glass-card').forEach(card => {
-            card.addEventListener('mousemove', e => {
-                let rect = card.getBoundingClientRect();
-                let x = e.clientX - rect.left, y = e.clientY - rect.top;
-                let centerX = rect.width / 2, centerY = rect.height / 2;
-                let rotateX = (y - centerY) / 10, rotateY = (centerX - x) / 10;
-                card.style.transform = `perspective(1000px) translateY(-10px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = `perspective(1000px) translateY(0) rotateX(0) rotateY(0)`;
-            });
-        });
     </script>
 </body>
 
