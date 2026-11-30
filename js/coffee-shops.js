@@ -47,14 +47,17 @@ window.coffeeShops = [
     {
         name: 'Ladder Coffee',
         city: '厦门',
-        address: '思明区前埔一带（门牌待核对）',
+        address: '思明区洪文五里86-107',
         coordinates: [24.477077, 118.156631],
         approximate: true
     },
     {
         name: '啃豆咖啡',
         city: '厦门',
-        address: '思明区禾祥东路178-11号'
+        address: '思明区禾祥东路178-11号',
+        // 百度地图的同门牌门店坐标换算为 WGS84。
+        coordinates: [24.474132, 118.11064],
+        approximate: true
     },
     {
         name: 'ROOT coffee',
