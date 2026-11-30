@@ -340,6 +340,19 @@
             text-decoration: underline;
         }
 
+        .guestbook-card {
+            max-width: 760px;
+            margin-inline: auto;
+            padding: clamp(16px, 4vw, 32px);
+            --waline-theme-color: #67558d;
+            --waline-active-color: #524173;
+        }
+
+        #guestbook-status {
+            color: #554e63;
+            text-align: center;
+        }
+
         /* 针对手机端的深度优化 */
         @media (max-width: 768px) {
             :root {
@@ -363,7 +376,7 @@
                 display: grid;
                 width: 100%;
                 max-width: 480px;
-                grid-template-columns: repeat(6, minmax(0, 1fr));
+                grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
                 gap: 2px;
             }
 
@@ -371,7 +384,7 @@
                 display: grid;
                 min-height: 44px;
                 place-items: center;
-                font-size: clamp(0.625rem, 3.5vw, 0.875rem);
+                font-size: clamp(0.625rem, 3vw, 0.875rem);
                 white-space: nowrap;
             }
 
@@ -474,6 +487,7 @@
             <li><a href="#coffee">咖啡地图<span>Coffee Map</span></a></li>
             <li><a href="#hobbies">兴趣<span>Hobbies</span></a></li>
             <li><a href="#essays">随笔<span>Essays</span></a></li>
+            <li><a href="#guestbook">留言<span>Guestbook</span></a></li>
         </ul>
     </nav>
 
@@ -802,6 +816,47 @@
             </div>
         </div>
     </section>
+
+    <section id="guestbook" class="container" aria-labelledby="guestbook-title">
+        <div class="section-title">
+            <h2 id="guestbook-title">留言板</h2>
+        </div>
+        <div class="glass-card guestbook-card">
+            <p id="guestbook-status" role="status">留言板暂未开放。</p>
+            <div id="waline" data-server-url="https://app-production-dc939dc1.up.railway.app"></div>
+        </div>
+    </section>
+
+    <script type="module">
+        const guestbook = document.getElementById('waline');
+        const status = document.getElementById('guestbook-status');
+        const serverURL = guestbook.dataset.serverUrl;
+        if (serverURL) {
+            status.textContent = '正在加载留言板…';
+            const assets = 'https://unpkg.com/@waline/client@3/dist/';
+            const styles = document.createElement('link');
+            styles.rel = 'stylesheet';
+            styles.href = assets + 'waline.css';
+            document.head.append(styles);
+            try {
+                const { init } = await import(assets + 'waline.js');
+                init({
+                    el: guestbook,
+                    serverURL,
+                    path: '/guestbook',
+                    lang: 'zh-CN',
+                    login: 'disable',
+                    meta: ['nick'],
+                    requiredMeta: ['nick'],
+                    imageUploader: false,
+                    placeholder: '写下你的留言，审核通过后会公开显示。'
+                });
+                status.hidden = true;
+            } catch {
+                status.textContent = '留言板暂时无法加载，请稍后刷新重试。';
+            }
+        }
+    </script>
 
     <script>
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
