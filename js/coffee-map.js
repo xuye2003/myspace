@@ -51,7 +51,7 @@
         popup.append(
             element('strong', '', shop.name),
             element('span', '', shop.address),
-            element('small', '', shop.approximate ? '图钉为门店附近位置' : ''),
+            element('small', '', shop.locationReference || (shop.approximate ? '图钉为门店附近位置' : '')),
             directions
         );
         return popup;
@@ -71,7 +71,10 @@
         return;
     }
 
-    const overview = [[24.424, 118.047], [24.545, 118.176]];
+    const overview = leaflet.latLngBounds([[24.424, 118.047], [24.545, 118.176]]);
+    for (const shop of xiamenShops) {
+        if (shop.coordinates) overview.extend(shop.coordinates);
+    }
     const map = leaflet.map(mapElement, {
         minZoom: 11,
         maxZoom: 18,
@@ -132,7 +135,7 @@
 
     function showOverview() {
         map.closePopup();
-        map.fitBounds(overview, { padding: [12, 12], animate: false });
+        map.fitBounds(overview, { padding: [24, 24], animate: false });
     }
 
     showOverview();

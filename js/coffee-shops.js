@@ -42,7 +42,10 @@ window.coffeeShops = [
     {
         name: '黑蚁咖啡',
         city: '厦门',
-        address: '思明区幸福路9-105号'
+        address: '思明区幸福路9-105号',
+        coordinates: [24.463004, 118.08045],
+        approximate: true,
+        locationReference: '图钉参考位置：幸福路沿线（近似）'
     },
     {
         name: 'Ladder Coffee',
@@ -62,7 +65,10 @@ window.coffeeShops = [
     {
         name: 'ROOT coffee',
         city: '厦门',
-        address: '思明区禾祥东路12-37-1号'
+        address: '思明区禾祥东路12-37-1号',
+        coordinates: [24.46806, 118.10528],
+        approximate: true,
+        locationReference: '图钉参考位置：金榜公园北侧（近似）'
     },
     {
         name: "How's Coffee",
@@ -81,12 +87,18 @@ window.coffeeShops = [
     {
         name: 'LA cafe',
         city: '厦门',
-        address: '湖里区金边路568-3-101'
+        address: '湖里区金边路568-3-101',
+        coordinates: [24.488419, 118.157707],
+        approximate: true,
+        locationReference: '图钉参考位置：古地石站（近似）'
     },
     {
         name: '野物咖啡',
         city: '厦门',
-        address: '思明区公园西路79号101'
+        address: '思明区公园西路79号101',
+        coordinates: [24.4602, 118.0841],
+        approximate: true,
+        locationReference: '图钉参考位置：中山公园西侧（近似）'
     },
     {
         name: '日晷咖啡',
@@ -98,6 +110,9 @@ window.coffeeShops = [
     {
         name: '铁皮卡',
         city: '厦门',
-        address: '集美区岑东路70-2号202-203室'
+        address: '集美区岑东路70-2号202-203室',
+        coordinates: [24.57419, 118.09603],
+        approximate: true,
+        locationReference: '图钉参考位置：岑东路沿线（近似）'
     }
 ];
