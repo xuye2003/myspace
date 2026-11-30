@@ -53,10 +53,11 @@ window.coffeeShops = [
     },
     {
         name: '啃豆咖啡',
-        city: '厦门'
+        city: '厦门',
+        address: '思明区禾祥东路178-11号'
     },
     {
-        name: 'Root Coffee',
+        name: 'ROOT coffee',
         city: '厦门',
         address: '思明区禾祥东路12-37-1号'
     },
@@ -75,13 +76,14 @@ window.coffeeShops = [
         approximate: true
     },
     {
-        name: 'LA Coffee',
-        city: '厦门'
+        name: 'LA cafe',
+        city: '厦门',
+        address: '湖里区金边路568-3-101'
     },
     {
         name: '野物咖啡',
         city: '厦门',
-        address: '思明区溪岸路花鸟市场附近（门牌待核对）'
+        address: '思明区公园西路79号101'
     },
     {
         name: '日晷咖啡',
@@ -89,5 +91,10 @@ window.coffeeShops = [
         address: '思明区故宫路34-101号',
         coordinates: [24.461221, 118.079679],
         approximate: true
+    },
+    {
+        name: '铁皮卡',
+        city: '厦门',
+        address: '集美区岑东路70-2号202-203室'
     }
 ];
