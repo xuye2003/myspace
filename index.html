@@ -318,6 +318,11 @@
             border-radius: 29px 29px 0 0;
         }
 
+        .travel-card picture {
+            display: block;
+            height: 100%;
+        }
+
         .travel-card h3 > span {
             display: inline-block;
             white-space: nowrap;
@@ -448,6 +453,9 @@
             .travel-card {
                 --card-inline-padding: 20px;
                 --card-block-padding: 30px;
+                background: rgba(255, 255, 255, 0.76);
+                -webkit-backdrop-filter: none;
+                backdrop-filter: none;
             }
         }
 
@@ -536,8 +544,11 @@
 
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
-                    <img src="pages/hongkong/cover.jpg" alt="香港室内扶梯上的旅行留影" loading="lazy" decoding="async"
-                        style="object-position: 50% 56%;">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/hongkong/cover-mobile.jpg">
+                        <img src="pages/hongkong/cover.jpg" alt="香港室内扶梯上的旅行留影" fetchpriority="high" decoding="async"
+                            style="object-position: 50% 56%;">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span><time datetime="2026-10-29">2026.10.29</time></span> <span>香港</span></h3>
@@ -548,8 +559,11 @@
 
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
-                    <img src="pages/guangzhou-2026/cover.jpg" alt="粉色花丛中的广州出差合影" loading="lazy" decoding="async"
-                        style="object-position: 50% 64%;">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/guangzhou-2026/cover-mobile.jpg">
+                        <img src="pages/guangzhou-2026/cover.jpg" alt="粉色花丛中的广州出差合影" fetchpriority="high" decoding="async"
+                            style="object-position: 50% 64%;">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span class="travel-date-range"><span aria-hidden="true">📸</span><time datetime="2026-10-28">2026.10.28</time>–<time datetime="2026-11-02">11.02</time></span> <span>广州</span></h3>
@@ -560,8 +574,11 @@
 
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
-                    <img src="pages/macau/cover.jpg" alt="从高处望见澳门大三巴和城市街景" loading="lazy" decoding="async"
-                        style="object-position: 50% 56%;">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/macau/cover-mobile.jpg">
+                        <img src="pages/macau/cover.jpg" alt="从高处望见澳门大三巴和城市街景" loading="lazy" decoding="async"
+                            style="object-position: 50% 56%;">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span><time datetime="2026-07-20">2026.7.20</time></span> <span>澳门</span></h3>
@@ -572,8 +589,11 @@
 
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
-                    <img src="pages/xijiang/cover.jpg" alt="西江千户苗寨窗边的留影和山间木屋" loading="lazy" decoding="async"
-                        style="object-position: 50% 38%;">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/xijiang/cover-mobile.jpg">
+                        <img src="pages/xijiang/cover.jpg" alt="西江千户苗寨窗边的留影和山间木屋" loading="lazy" decoding="async"
+                            style="object-position: 50% 38%;">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span><time datetime="2026-07-18">2026.7.18</time></span> <span>西江千户苗寨</span></h3>
@@ -584,8 +604,11 @@
 
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
-                    <img src="pages/huangguoshu/cover.jpg" alt="蓝天下的黄果树瀑布与水雾" loading="lazy" decoding="async"
-                        style="object-position: 50% 54%;">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/huangguoshu/cover-mobile.jpg">
+                        <img src="pages/huangguoshu/cover.jpg" alt="蓝天下的黄果树瀑布与水雾" loading="lazy" decoding="async"
+                            style="object-position: 50% 54%;">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span><time datetime="2026-07-16">2026.7.16</time></span> <span>安顺黄果树瀑布</span></h3>
@@ -596,8 +619,11 @@
 
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
-                    <img src="pages/guiyang/cover.jpg" alt="贵阳夜市的红色招牌和旅行留影" loading="lazy" decoding="async"
-                        style="object-position: 50% 100%;">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/guiyang/cover-mobile.jpg">
+                        <img src="pages/guiyang/cover.jpg" alt="贵阳夜市的红色招牌和旅行留影" loading="lazy" decoding="async"
+                            style="object-position: 50% 100%;">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span><time datetime="2026-07-15">2026.7.15</time></span> <span>贵阳</span></h3>
@@ -608,8 +634,11 @@
 
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
-                    <img src="pages/shanghai/cover.jpg" alt="上海街角的红砖建筑" loading="lazy" decoding="async"
-                        style="object-position: 50% 46%;">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/shanghai/cover-mobile.jpg">
+                        <img src="pages/shanghai/cover.jpg" alt="上海街角的红砖建筑" loading="lazy" decoding="async"
+                            style="object-position: 50% 46%;">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span><time datetime="2026-06-12">2026.6.12</time></span> <span>上海</span></h3>
@@ -620,8 +649,11 @@
 
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
-                    <img src="pages/singapore/cover.jpg" alt="新加坡港口的晚霞和栏杆上的字样" loading="lazy" decoding="async"
-                        style="object-position: 50% 72%;">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/singapore/cover-mobile.jpg">
+                        <img src="pages/singapore/cover.jpg" alt="新加坡港口的晚霞和栏杆上的字样" loading="lazy" decoding="async"
+                            style="object-position: 50% 72%;">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span><time datetime="2026-04-17">2026.4.17</time></span> <span>新加坡</span></h3>
@@ -632,7 +664,10 @@
 
             <a href="pages/dali/dali.html" class="glass-card travel-card neon-border">
                 <div id="dali" class="card-image-wrapper">
-                    <img src="pages/dali/cover.jpg" alt="" loading="lazy" decoding="async">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/dali/cover-mobile.jpg">
+                        <img src="pages/dali/cover.jpg" alt="" loading="lazy" decoding="async">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span>2025.6.14</span> <span>大理</span></h3>
@@ -644,7 +679,10 @@
 
             <a href="pages/xianggelila/xianggelila.html" class="glass-card travel-card neon-border">
                 <div id="xianggelila" class="card-image-wrapper">
-                    <img src="pages/xianggelila/cover.jpg" alt="" loading="lazy" decoding="async">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/xianggelila/cover-mobile.jpg">
+                        <img src="pages/xianggelila/cover.jpg" alt="" loading="lazy" decoding="async">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span>2025.6.13</span> <span>香格里拉</span></h3>
@@ -656,7 +694,10 @@
 
             <a href="pages/lijiang/lijiang.html" class="glass-card travel-card neon-border">
                 <div id="lijiang" class="card-image-wrapper">
-                    <img src="pages/lijiang/lijiang-5.jpg" alt="" loading="lazy" decoding="async">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/lijiang/cover-mobile.jpg">
+                        <img src="pages/lijiang/lijiang-5.jpg" alt="" loading="lazy" decoding="async">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span>2025.6.11</span> <span>丽江</span></h3>
@@ -668,8 +709,11 @@
 
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
-                    <img src="pages/liuyang/cover.jpg" alt="浏阳夜空里的彩色烟花" loading="lazy" decoding="async"
-                        style="object-position: 50% 70%;">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/liuyang/cover-mobile.jpg">
+                        <img src="pages/liuyang/cover.jpg" alt="浏阳夜空里的彩色烟花" loading="lazy" decoding="async"
+                            style="object-position: 50% 70%;">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span><time datetime="2025-03-01">2025.3.1</time></span> <span>浏阳</span></h3>
@@ -680,7 +724,10 @@
 
             <article class="glass-card travel-card neon-border">
                 <div id="luoyang" class="card-image-wrapper">
-                    <img src="pages/luoyang/cover.jpg" alt="" loading="lazy" decoding="async">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/luoyang/cover-mobile.jpg">
+                        <img src="pages/luoyang/cover.jpg" alt="" loading="lazy" decoding="async">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span>2024.8.9</span> <span>洛阳</span></h3>
@@ -691,7 +738,10 @@
 
             <a href="pages/zhengzhou/zhengzhou.html" class="glass-card travel-card neon-border">
                 <div id="zhengzhou" class="card-image-wrapper">
-                    <img src="pages/zhengzhou/cover.jpg" alt="" loading="lazy" decoding="async">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/zhengzhou/cover-mobile.jpg">
+                        <img src="pages/zhengzhou/cover.jpg" alt="" loading="lazy" decoding="async">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span>2024.7.11-8.8</span> <span>郑州</span></h3>
@@ -703,7 +753,10 @@
 
             <article class="glass-card travel-card neon-border">
                 <div id="jingdezhen" class="card-image-wrapper">
-                    <img src="pages/jingdezhen/cover.jpg" alt="" loading="lazy" decoding="async">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/jingdezhen/cover-mobile.jpg">
+                        <img src="pages/jingdezhen/cover.jpg" alt="" loading="lazy" decoding="async">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span>2024.4.4</span> <span>景德镇</span></h3>
@@ -714,7 +767,10 @@
 
             <article class="glass-card travel-card neon-border">
                 <div id="wuhan" class="card-image-wrapper">
-                    <img src="pages/wuhan/cover.jpg" alt="" loading="lazy" decoding="async">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/wuhan/cover-mobile.jpg">
+                        <img src="pages/wuhan/cover.jpg" alt="" loading="lazy" decoding="async">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span>2024.3.2</span> <span>武汉</span></h3>
@@ -725,7 +781,10 @@
 
             <article class="glass-card travel-card neon-border">
                 <div id="guangzhou" class="card-image-wrapper">
-                    <img src="pages/guangzhou/cover.jpg" alt="" loading="lazy" decoding="async">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/guangzhou/cover-mobile.jpg">
+                        <img src="pages/guangzhou/cover.jpg" alt="" loading="lazy" decoding="async">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span>2024.2.21</span> <span>广州</span></h3>
@@ -736,8 +795,11 @@
 
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
-                    <img src="pages/tianjin/cover.jpg" alt="天津夜色中的桥和岸边留影" loading="lazy" decoding="async"
-                        style="object-position: 50% 43%;">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="pages/tianjin/cover-mobile.jpg">
+                        <img src="pages/tianjin/cover.jpg" alt="天津夜色中的桥和岸边留影" loading="lazy" decoding="async"
+                            style="object-position: 50% 43%;">
+                    </picture>
                 </div>
                 <div class="card-content">
                     <h3><span><span aria-hidden="true">📸</span><time datetime="2023-11-22">2023.11.22</time></span> <span>天津</span></h3>
