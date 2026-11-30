@@ -381,20 +381,24 @@
                 display: grid;
                 width: 100%;
                 max-width: 480px;
-                grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+                grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.15fr);
                 gap: 2px;
             }
 
             .nav-links a {
-                display: grid;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
                 min-height: 44px;
-                place-items: center;
                 font-size: clamp(0.625rem, 3vw, 0.875rem);
                 white-space: nowrap;
             }
 
             .nav-links a span {
-                display: none;
+                font-size: clamp(0.4375rem, 2vw, 0.625rem);
+                letter-spacing: 0;
+                line-height: 1.1;
             }
 
             /* 2. 首页文字大小调整，防止溢出屏幕 */
@@ -456,6 +460,17 @@
                 background: rgba(255, 255, 255, 0.76);
                 -webkit-backdrop-filter: none;
                 backdrop-filter: none;
+            }
+
+            .travel-card .card-image-wrapper,
+            .travel-card picture,
+            .travel-card picture img {
+                height: auto;
+            }
+
+            .travel-card picture img {
+                display: block;
+                object-fit: contain;
             }
         }
 
@@ -545,7 +560,7 @@
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/hongkong/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/hongkong/cover-mobile.jpg" width="1080" height="1440">
                         <img src="pages/hongkong/cover.jpg" alt="香港室内扶梯上的旅行留影" fetchpriority="high" decoding="async"
                             style="object-position: 50% 56%;">
                     </picture>
@@ -560,7 +575,7 @@
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/guangzhou-2026/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/guangzhou-2026/cover-mobile.jpg" width="1080" height="1440">
                         <img src="pages/guangzhou-2026/cover.jpg" alt="粉色花丛中的广州出差合影" fetchpriority="high" decoding="async"
                             style="object-position: 50% 64%;">
                     </picture>
@@ -575,7 +590,7 @@
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/macau/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/macau/cover-mobile.jpg" width="960" height="1440">
                         <img src="pages/macau/cover.jpg" alt="从高处望见澳门大三巴和城市街景" loading="lazy" decoding="async"
                             style="object-position: 50% 56%;">
                     </picture>
@@ -590,7 +605,7 @@
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/xijiang/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/xijiang/cover-mobile.jpg" width="960" height="1440">
                         <img src="pages/xijiang/cover.jpg" alt="西江千户苗寨窗边的留影和山间木屋" loading="lazy" decoding="async"
                             style="object-position: 50% 38%;">
                     </picture>
@@ -605,7 +620,7 @@
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/huangguoshu/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/huangguoshu/cover-mobile.jpg" width="1080" height="1440">
                         <img src="pages/huangguoshu/cover.jpg" alt="蓝天下的黄果树瀑布与水雾" loading="lazy" decoding="async"
                             style="object-position: 50% 54%;">
                     </picture>
@@ -620,7 +635,7 @@
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/guiyang/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/guiyang/cover-mobile.jpg" width="1152" height="768">
                         <img src="pages/guiyang/cover.jpg" alt="贵阳夜市的红色招牌和旅行留影" loading="lazy" decoding="async"
                             style="object-position: 50% 100%;">
                     </picture>
@@ -635,7 +650,7 @@
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/shanghai/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/shanghai/cover-mobile.jpg" width="1080" height="1440">
                         <img src="pages/shanghai/cover.jpg" alt="上海街角的红砖建筑" loading="lazy" decoding="async"
                             style="object-position: 50% 46%;">
                     </picture>
@@ -650,7 +665,7 @@
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/singapore/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/singapore/cover-mobile.jpg" width="1080" height="1440">
                         <img src="pages/singapore/cover.jpg" alt="新加坡港口的晚霞和栏杆上的字样" loading="lazy" decoding="async"
                             style="object-position: 50% 72%;">
                     </picture>
@@ -665,7 +680,7 @@
             <a href="pages/dali/dali.html" class="glass-card travel-card neon-border">
                 <div id="dali" class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/dali/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/dali/cover-mobile.jpg" width="1152" height="864">
                         <img src="pages/dali/cover.jpg" alt="" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -680,7 +695,7 @@
             <a href="pages/xianggelila/xianggelila.html" class="glass-card travel-card neon-border">
                 <div id="xianggelila" class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/xianggelila/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/xianggelila/cover-mobile.jpg" width="1152" height="864">
                         <img src="pages/xianggelila/cover.jpg" alt="" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -695,7 +710,7 @@
             <a href="pages/lijiang/lijiang.html" class="glass-card travel-card neon-border">
                 <div id="lijiang" class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/lijiang/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/lijiang/cover-mobile.jpg" width="1152" height="864">
                         <img src="pages/lijiang/lijiang-5.jpg" alt="" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -710,7 +725,7 @@
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/liuyang/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/liuyang/cover-mobile.jpg" width="1152" height="864">
                         <img src="pages/liuyang/cover.jpg" alt="浏阳夜空里的彩色烟花" loading="lazy" decoding="async"
                             style="object-position: 50% 70%;">
                     </picture>
@@ -725,7 +740,7 @@
             <article class="glass-card travel-card neon-border">
                 <div id="luoyang" class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/luoyang/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/luoyang/cover-mobile.jpg" width="1152" height="864">
                         <img src="pages/luoyang/cover.jpg" alt="" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -739,7 +754,7 @@
             <a href="pages/zhengzhou/zhengzhou.html" class="glass-card travel-card neon-border">
                 <div id="zhengzhou" class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/zhengzhou/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/zhengzhou/cover-mobile.jpg" width="1152" height="865">
                         <img src="pages/zhengzhou/cover.jpg" alt="" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -754,7 +769,7 @@
             <article class="glass-card travel-card neon-border">
                 <div id="jingdezhen" class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/jingdezhen/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/jingdezhen/cover-mobile.jpg" width="1080" height="1440">
                         <img src="pages/jingdezhen/cover.jpg" alt="" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -768,7 +783,7 @@
             <article class="glass-card travel-card neon-border">
                 <div id="wuhan" class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/wuhan/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/wuhan/cover-mobile.jpg" width="1152" height="864">
                         <img src="pages/wuhan/cover.jpg" alt="" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -782,7 +797,7 @@
             <article class="glass-card travel-card neon-border">
                 <div id="guangzhou" class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/guangzhou/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/guangzhou/cover-mobile.jpg" width="1080" height="1440">
                         <img src="pages/guangzhou/cover.jpg" alt="" loading="lazy" decoding="async">
                     </picture>
                 </div>
@@ -796,7 +811,7 @@
             <article class="glass-card travel-card neon-border">
                 <div class="card-image-wrapper">
                     <picture>
-                        <source media="(max-width: 768px)" srcset="pages/tianjin/cover-mobile.jpg">
+                        <source media="(max-width: 768px)" srcset="pages/tianjin/cover-mobile.jpg" width="960" height="1440">
                         <img src="pages/tianjin/cover.jpg" alt="天津夜色中的桥和岸边留影" loading="lazy" decoding="async"
                             style="object-position: 50% 43%;">
                     </picture>
