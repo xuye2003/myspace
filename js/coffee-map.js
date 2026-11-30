@@ -51,7 +51,6 @@
         popup.append(
             element('strong', '', shop.name),
             element('span', '', shop.address),
-            element('small', '', shop.locationReference || (shop.approximate ? '图钉为门店附近位置' : '')),
             directions
         );
         return popup;
